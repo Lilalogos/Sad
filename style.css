@@ -1,0 +1,228 @@
+:root{
+  --void: #0a0503;
+  --ember-bg: #150a06;
+  --panel-bg: #180d09;
+  --line: #3d2414;
+  --line-gold: #6b4a1f;
+  --ink: #e9d9b6;
+  --ink-dim: #a98a63;
+  --muted: #7a5f47;
+
+  --fire: #c9611f;      /* posts — embers / tormented souls */
+  --fire-dim: #6e3714;
+  --blood: #8c2a2a;     /* persons — demons */
+  --blood-dim: #4d1717;
+  --bog: #5c6b3f;        /* concepts — garden/tree motifs */
+  --bog-dim: #333d22;
+  --gold: #c9a227;      /* gilding / accents */
+  --gold-dim: #7a611b;
+
+  --font-display: "UnifrakturCook", "IM Fell English", Georgia, serif;
+  --font-body: "EB Garamond", Georgia, serif;
+  --font-label: "EB Garamond", Georgia, serif;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; margin:0; }
+body{
+  background: var(--void);
+  color: var(--ink);
+  font-family: var(--font-body);
+  overflow:hidden;
+}
+
+/* ---------- boot screen ---------- */
+#boot{
+  position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+  background:
+    linear-gradient(180deg, rgba(6,3,2,.55) 0%, rgba(6,3,2,.85) 65%, #050201 100%),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/Pieter_Bruegel_the_Elder_-_The_Fall_of_the_Rebel_Angels_-_Google_Art_Project.jpg?width=2000") center 30% / cover no-repeat,
+    #0a0503;
+  z-index: 100;
+}
+#boot[hidden]{ display:none; }
+#boot-card{ text-align:center; width: 360px; }
+.boot-title{
+  font-family: var(--font-display); font-size: 42px; color: var(--gold);
+  letter-spacing: 0.02em; text-shadow: 0 0 18px rgba(201,97,31,.55), 0 2px 0 #000;
+}
+.boot-sub{ font-family: var(--font-label); font-style: italic; font-size: 14px; color: var(--ink-dim); margin-top: 12px; letter-spacing: .03em; }
+.boot-bar{ height: 3px; width: 100%; background: rgba(255,255,255,.08); margin-top: 22px; overflow:hidden; border-radius: 2px; }
+.boot-bar-fill{ height:100%; width: 0%; background: linear-gradient(90deg, var(--blood), var(--fire), var(--gold)); transition: width .25s ease; box-shadow: 0 0 8px rgba(201,97,31,.7); }
+
+/* ---------- layout ---------- */
+#app{ height:100%; display:grid; grid-template-rows: 60px 1fr; grid-template-columns: 1fr; }
+#app[hidden]{ display:none; }
+
+#topbar{
+  grid-row: 1; display:flex; align-items:center; gap:18px;
+  padding: 0 20px; border-bottom: 1px solid var(--line-gold); background: linear-gradient(180deg, #1c0f08, #130a06);
+  position:relative; z-index: 20; box-shadow: 0 2px 12px rgba(0,0,0,.6);
+}
+.tb-left{ display:flex; align-items:center; gap:12px; min-width:0; }
+.tb-mark{
+  font-family: var(--font-display); font-size:20px; color: var(--void);
+  background: linear-gradient(180deg, var(--gold), var(--fire-dim)); padding: 2px 10px 4px; border-radius: 2px;
+  box-shadow: 0 0 10px rgba(201,162,39,.4);
+}
+.tb-title{ display:flex; flex-direction:column; line-height:1.2; white-space:nowrap; }
+.tb-title-main{ font-family: var(--font-display); font-size: 21px; color: var(--ink); text-shadow: 0 0 10px rgba(201,97,31,.25); }
+.tb-title-sub{ font-family: var(--font-label); font-style: italic; font-size: 11px; color: var(--muted); letter-spacing: .03em; }
+
+.tb-search{ flex:1; max-width: 480px; position:relative; }
+#search-input{
+  width:100%; background: rgba(0,0,0,.35); border:1px solid var(--line-gold); color: var(--ink);
+  font-family: var(--font-body); font-size: 14px; padding: 9px 14px; border-radius: 3px;
+  outline:none;
+}
+#search-input::placeholder{ color: var(--muted); font-style: italic; }
+#search-input:focus{ border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold-dim); }
+#search-results{
+  position:absolute; top: 42px; left:0; right:0; background: #150a06;
+  border:1px solid var(--line-gold); border-radius: 3px; max-height: 360px; overflow:auto;
+  display:none; box-shadow: 0 16px 32px rgba(0,0,0,.7); z-index: 30;
+}
+#search-results.show{ display:block; }
+.sr-item{ padding:9px 14px; font-size:14px; cursor:pointer; display:flex; align-items:center; gap:8px; border-bottom:1px solid var(--line); }
+.sr-item:last-child{ border-bottom:none; }
+.sr-item:hover{ background: rgba(201,97,31,.1); }
+.sr-item .sr-title{ flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sr-item .sr-type{ font-family: var(--font-label); font-style: italic; font-size:10.5px; color: var(--muted); text-transform:uppercase; }
+
+.tb-right{ display:flex; gap:8px; }
+.tb-btn{
+  font-family: var(--font-label); font-size: 12.5px; color: var(--ink-dim); background: rgba(0,0,0,.3);
+  border:1px solid var(--line-gold); padding:8px 13px; border-radius:3px; cursor:pointer; white-space:nowrap;
+  letter-spacing: .02em;
+}
+.tb-btn:hover{ color: var(--ink); border-color: var(--gold); }
+.tb-btn.active{ color: var(--void); background: var(--gold); border-color: var(--gold); }
+
+/* ---------- filters panel ---------- */
+#filters-panel{
+  position:absolute; top:60px; right:20px; z-index: 25; background: #150a06;
+  border:1px solid var(--line-gold); border-radius: 4px; padding: 18px 20px; width: 270px;
+  box-shadow: 0 20px 40px rgba(0,0,0,.7);
+}
+.fp-group{ margin-bottom:16px; }
+.fp-label{ font-family: var(--font-label); font-style: italic; font-size:11.5px; color: var(--muted); text-transform:uppercase; letter-spacing:.05em; margin-bottom:8px; }
+.chip{ display:flex; align-items:center; gap:8px; padding: 5px 0; font-size:14px; cursor:pointer; }
+.chip input{ accent-color: var(--fire); }
+.chip b{ margin-left:auto; font-family: var(--font-label); font-weight:400; font-size:12px; color: var(--muted); }
+.chip-posts span{ border-bottom: 2px solid var(--fire); }
+.chip-concepts span{ border-bottom: 2px solid var(--bog); }
+.chip-persons span{ border-bottom: 2px solid var(--blood); }
+.fp-range{ display:flex; flex-direction:column; gap:4px; }
+.fp-range input[type=range]{ width:100%; accent-color: var(--fire); }
+.fp-range-labels{ font-family: var(--font-label); font-size:12px; color: var(--ink-dim); margin-top:4px; }
+#filters-reset{ width:100%; }
+
+/* ---------- stage ---------- */
+#stage{ position:relative; overflow:hidden; background: var(--void); }
+#stage::before{
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(10,5,3,.15) 0%, rgba(6,3,2,.88) 72%, #050201 100%),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/The_Garden_of_Earthly_Delights_by_Bosch_High_Resolution_2.jpg?width=2400") center 38% / cover no-repeat;
+  filter: saturate(1.15) brightness(.32) contrast(1.1);
+}
+#graph-canvas{ position:absolute; inset:0; width:100%; height:100%; cursor: grab; z-index: 1; }
+#graph-canvas:active{ cursor: grabbing; }
+
+#hover-tip{
+  position:absolute; pointer-events:none; z-index: 15; background: #150a06;
+  border:1px solid var(--line-gold); padding:6px 10px; border-radius:3px; font-size:13px;
+  transform: translate(12px, -50%); white-space:nowrap; box-shadow: 0 6px 16px rgba(0,0,0,.6);
+}
+#hover-tip .ht-type{ font-family: var(--font-label); font-style: italic; font-size:10px; color: var(--muted); margin-right:6px; text-transform:uppercase; }
+
+#legend{
+  position:absolute; left:20px; bottom:20px; z-index:12; background: rgba(21,10,6,.9);
+  border:1px solid var(--line-gold); border-radius:4px; padding:12px 16px; backdrop-filter: blur(4px);
+}
+.legend-row{ display:flex; align-items:center; gap:8px; font-size:12.5px; color: var(--ink-dim); padding:3px 0; font-family: var(--font-label); }
+.legend-note{ font-style: italic; font-size:10.5px; color: var(--muted); margin-top:5px; }
+.dot{ width:10px; height:10px; border-radius:50%; display:inline-block; border: 1px solid rgba(201,162,39,.5); background-size: cover; background-position: center; }
+.dot-concepts{ background-color: var(--bog); }
+.dot-persons{ background-color: var(--blood); }
+.dot-posts{ background-color: var(--fire); }
+
+#zoom-controls{ position:absolute; right:20px; bottom:20px; z-index:12; display:flex; flex-direction:column; gap:4px; }
+#zoom-controls button{
+  width:34px; height:34px; background: rgba(21,10,6,.9); border:1px solid var(--line-gold); color: var(--ink-dim);
+  border-radius:3px; cursor:pointer; font-size:16px; font-family: var(--font-label);
+}
+#zoom-controls button:hover{ color: var(--gold); border-color: var(--gold); }
+
+/* ---------- side panel (illuminated manuscript page) ---------- */
+#panel{
+  position:absolute; top:60px; right:0; bottom:0; width: 440px; max-width: 92vw;
+  transform: translateX(100%); transition: transform .3s cubic-bezier(.2,.8,.2,1);
+  z-index: 40; padding: 18px 18px 18px 10px;
+}
+#panel.open{ transform: translateX(0); }
+
+.panel-card{
+  position:relative; height:100%; overflow-y:auto; padding: 34px 30px 30px;
+  background:
+    linear-gradient(rgba(10,5,3,.93), rgba(10,5,3,.96)),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/Pieter_Bruegel_the_Elder_-_The_Fall_of_the_Rebel_Angels_-_Google_Art_Project.jpg?width=900") center / cover;
+  border: 1px solid var(--line-gold);
+  border-radius: 3px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.8), inset 0 0 60px rgba(0,0,0,.6);
+}
+.panel-card::before{
+  content:""; position:absolute; inset:8px; z-index:0; pointer-events:none;
+  border: 1px solid rgba(201,162,39,.35);
+}
+.panel-card > *{ position:relative; z-index:1; }
+
+#panel-close{
+  position:absolute; top:16px; right:16px; z-index:2; background:rgba(0,0,0,.4); border: 1px solid var(--line-gold); color: var(--ink-dim);
+  width: 28px; height: 28px; border-radius: 50%;
+  font-size:18px; line-height:1; cursor:pointer; font-family: var(--font-label);
+}
+#panel-close:hover{ color: var(--gold); border-color: var(--gold); }
+
+.panel-stamp{
+  position:absolute; top:22px; right:56px; z-index:2; font-family: var(--font-label); font-style:italic; font-size:11px;
+  color: var(--void); background: var(--fire); padding: 4px 10px; border-radius: 2px;
+  transform: rotate(-2deg); letter-spacing:.04em; box-shadow: 0 3px 8px rgba(0,0,0,.5);
+}
+.panel-stamp.type-concepts{ background: var(--bog); color: #e9d9b6; }
+.panel-stamp.type-persons{ background: var(--blood); color: #e9d9b6; }
+
+.panel-eyebrow{ font-family: var(--font-label); font-style: italic; font-size:11.5px; color: var(--muted); text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px; margin-top: 30px; }
+#panel-title{ font-family: var(--font-display); font-size: 34px; font-weight:400; line-height:1.15; margin: 0 0 12px; color: var(--gold); text-shadow: 0 0 14px rgba(201,97,31,.3); }
+.panel-meta{ font-family: var(--font-label); font-style: italic; font-size:12px; color: var(--ink-dim); margin-bottom:20px; }
+
+.panel-body{ font-size: 16px; line-height: 1.7; color: var(--ink); }
+.panel-body h2,.panel-body h3,.panel-body h4{ font-family: var(--font-display); font-weight:400; margin: 20px 0 10px; color: var(--gold); }
+.panel-body h2{ font-size:22px; } .panel-body h3{ font-size:19px; color: var(--ink-dim); } .panel-body h4{ font-size:17px; }
+.panel-body p{ margin: 0 0 13px; }
+.panel-body ul{ margin: 0 0 13px; padding-left: 20px; }
+.panel-body li{ margin-bottom: 6px; }
+.panel-body blockquote{ margin: 0 0 13px; padding: 10px 14px; border-left: 2px solid var(--gold-dim); color: var(--ink-dim); font-style: italic; background: rgba(0,0,0,.25); }
+.panel-body hr{ border:none; border-top: 1px solid var(--line-gold); margin: 18px 0; }
+.panel-body a{ color: var(--fire); text-decoration: none; border-bottom: 1px dotted var(--fire-dim); }
+.panel-body a:hover{ color: var(--gold); border-color: var(--gold-dim); }
+.panel-body a.unresolved{ color: var(--muted); border-bottom-style: dotted; cursor:default; }
+.panel-body span.unresolved{ color: var(--muted); }
+
+.panel-section{ margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line-gold); }
+.panel-section-title{ font-family: var(--font-label); font-style: italic; font-size:11px; color: var(--muted); text-transform:uppercase; letter-spacing:.06em; margin-bottom:10px; }
+.panel-linklist{ display:flex; flex-wrap:wrap; gap:7px; }
+.pl-item{
+  font-size:12.5px; padding: 5px 10px; border-radius: 20px; border:1px solid var(--line-gold); cursor:pointer;
+  color: var(--ink-dim); white-space:nowrap; max-width: 220px; overflow:hidden; text-overflow:ellipsis;
+  background: rgba(0,0,0,.25); font-family: var(--font-label);
+}
+.pl-item:hover{ border-color: var(--gold); color: var(--gold); }
+.pl-item.type-posts{ border-left: 3px solid var(--fire); }
+.pl-item.type-concepts{ border-left: 3px solid var(--bog); }
+.pl-item.type-persons{ border-left: 3px solid var(--blood); }
+
+@media (max-width: 720px){
+  #panel{ width:100%; padding: 12px; top: 60px; }
+  .tb-search{ display:none; }
+}
